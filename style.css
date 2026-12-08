@@ -1,0 +1,70 @@
+/*
+VOICE: loud, friendly arcade at recess.
+IDEA: an arcade cabinet wall; each game is a chunky cartridge card.
+PICTURE: a drawn arcade cabinet with a tiny football play on screen.
+COLOUR and TYPE: deep violet ground, hot orange lead, lime accent; Rubik Mono One + Rubik.
+LAYOUT: sticky search bar, hero with cabinet, shelves of cards, full-width player.
+*/
+:root{color-scheme:dark;--bg:#1b1035;--bg2:#251548;--card:#2e1b5a;--ink:#f6f1ff;--mute:#b9a8e0;--hot:#ff5a1f;--lime:#c6f432;--sky:#38c6ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f3eeff;--bg2:#e7ddff;--card:#fff;--ink:#1b1035;--mute:#5b4a86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+h1,h2,.logo{font-family:"Rubik Mono One",Rubik,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(18px,2.2vw,22px)}
+button{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--bg2)}
+.logo{color:var(--ink);text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe27a,#ffb400 60%,#c77800);box-shadow:0 0 0 3px #ffb40044}
+.search{flex:1 1 240px;max-width:420px}
+.search input{width:100%;font:16px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--bg2);background:var(--card);color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;background:linear-gradient(160deg,var(--bg2),var(--bg) 70%)}
+.hero p{color:var(--mute);font-size:17px;max-width:44ch}
+.cabinet{justify-self:center;width:min(320px,80%);aspect-ratio:4/5;background:linear-gradient(180deg,var(--hot),#c73a0a);border-radius:28px 28px 14px 14px;padding:22px 22px 0;box-shadow:0 24px 0 -8px #0005,inset 0 -6px 0 #0003,inset 6px 0 0 #ffffff33;display:flex;flex-direction:column;gap:16px}
+.screen{position:relative;flex:1;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2d7a3a,#164a20);border:6px solid #12082a;overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 18%,#ffffff30 18% 19%),radial-gradient(circle at 50% 40%,#2d7a3a,#164a20)}
+.px{position:absolute;width:14px;height:14px;border-radius:4px}
+.p1{background:var(--sky);left:18%;top:62%}.p2{background:var(--sky);left:30%;top:30%}.p3{background:var(--lime);left:70%;top:48%}
+.ball{position:absolute;width:12px;height:8px;border-radius:50%;background:#8a4a1c;left:22%;top:60%;animation:throw 2.4s ease-in-out infinite}
+@keyframes throw{0%{left:22%;top:60%}50%{top:22%}100%{left:72%;top:46%}}
+.panel{height:64px;margin:0 -22px;background:#12082a;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:center;gap:18px}
+.stick{width:12px;height:30px;background:#ddd;border-radius:6px;position:relative;margin-right:20px}.stick::after{content:"";position:absolute;top:-10px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--hot)}
+.btn{width:22px;height:22px;border-radius:50%}.b1{background:var(--lime)}.b2{background:var(--sky)}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}}
+
+.shelf-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.shelf h2{margin-bottom:0}#recent-wrap h2{margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:2px solid var(--bg2)}
+.chip[aria-selected=true]{background:var(--lime);color:#1b1035;border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}.row .card{flex:0 0 180px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;cursor:pointer;border:2px solid var(--bg2);transition:transform .15s,box-shadow .15s;text-align:left;padding:0}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 0 -2px var(--hot)}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font:28px "Rubik Mono One",sans-serif;color:#fff;text-shadow:0 3px 0 #0004;background-size:cover;background-position:center}
+.meta{padding:10px 12px 12px}
+.meta b{display:block;font-weight:800;line-height:1.2}
+.meta span{color:var(--mute);font-size:13px}
+.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:#12082acc;color:#fff;font-size:20px}
+.fav[aria-pressed=true]{color:var(--lime)}
+.empty{color:var(--mute)}
+
+#player{padding:16px max(3vw,12px) 32px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.bar-actions{display:flex;gap:8px}
+.ghost{background:var(--card);border:2px solid var(--bg2)}
+.solid{background:var(--hot);border:0;color:#fff}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-height:78vh;background:#000;border-radius:16px;overflow:hidden;border:4px solid #12082a}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.p-desc{color:var(--mute);max-width:70ch}
+.foot{color:var(--mute);font-size:13px;border-top:2px solid var(--bg2)}
+
+@media(max-width:600px){
+  .hero{grid-template-columns:1fr}.cabinet{width:200px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stage{aspect-ratio:3/4}
+}

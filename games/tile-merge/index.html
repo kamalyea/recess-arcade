@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Merge</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1035;color:#f6f1ff;font:16px/1.4 system-ui,sans-serif;touch-action:none;user-select:none}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+.top{display:flex;gap:10px;align-items:center;width:min(92vmin,440px)}
+.box{background:#2e1b5a;border-radius:10px;padding:6px 12px;text-align:center;flex:1}
+.box small{display:block;color:#b9a8e0;font-size:12px}
+.box b{font-size:20px}
+button{font:600 15px system-ui;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#ff5a1f;color:#fff;cursor:pointer}
+.board{position:relative;width:min(92vmin,440px);aspect-ratio:1;background:#12082a;border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3%;padding:3%}
+.cell{min-height:0;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:clamp(16px,6vmin,32px);background:#2e1b5a;transition:background .1s}
+.msg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#12082acc;border-radius:14px;font-size:28px;font-weight:800}
+.msg[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="box"><small>Score</small><b id="score">0</b></div>
+    <div class="box"><small>Best</small><b id="best">0</b></div>
+    <button id="new">New</button>
+  </div>
+  <div class="board" id="board"><div class="msg" id="msg" hidden><span id="msgText"></span><button id="again">Play again</button></div></div>
+</div>
+<script>
+{
+const N = 4, board = document.getElementById('board'), msg = document.getElementById('msg');
+const colors = {2:'#3d2a6e',4:'#4b3384',8:'#ff8a3d',16:'#ff6a2a',32:'#ff4d4d',64:'#e8335a',128:'#c6f432',256:'#9be22d',512:'#38c6ff',1024:'#2a9bff',2048:'#ffd23f'};
+let grid, score, best = 0, won;
+try { best = +localStorage.getItem('tm-best') || 0; } catch {}
+const cells = [];
+for (let i = 0; i < N * N; i++) { const c = document.createElement('div'); c.className = 'cell'; board.insertBefore(c, msg); cells.push(c); }
+
+function add(){
+  const empty = []; grid.forEach((v, i) => { if (!v) empty.push(i); });
+  if (empty.length) grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < .9 ? 2 : 4;
+}
+function draw(){
+  grid.forEach((v, i) => {
+    cells[i].textContent = v || '';
+    cells[i].style.background = v ? (colors[v] || '#ffd23f') : '#2e1b5a';
+    cells[i].style.color = v >= 128 && v <= 256 || v >= 2048 ? '#1b1035' : '#fff';
+  });
+  document.getElementById('score').textContent = score;
+  if (score > best) { best = score; try { localStorage.setItem('tm-best', best); } catch {} }
+  document.getElementById('best').textContent = best;
+}
+function start(){ grid = Array(N * N).fill(0); score = 0; won = false; add(); add(); msg.hidden = true; draw(); }
+
+function slide(line){
+  const vals = line.filter(Boolean), out = [];
+  for (let i = 0; i < vals.length; i++) {
+    if (vals[i] === vals[i + 1]) { out.push(vals[i] * 2); score += vals[i] * 2; if (vals[i] * 2 === 2048) won = true; i++; }
+    else out.push(vals[i]);
+  }
+  while (out.length < N) out.push(0);
+  return out;
+}
+function move(dir){ // 0 left,1 right,2 up,3 down
+  if (!msg.hidden) return;
+  const before = grid.join();
+  for (let k = 0; k < N; k++) {
+    const idx = [];
+    for (let j = 0; j < N; j++) idx.push(dir < 2 ? k * N + j : j * N + k);
+    if (dir === 1 || dir === 3) idx.reverse();
+    slide(idx.map(i => grid[i])).forEach((v, j) => grid[idx[j]] = v);
+  }
+  if (grid.join() === before) return;
+  add(); draw();
+  if (won) { won = null; show('You made 2048!'); }
+  else if (over()) show('No moves left');
+}
+function over(){
+  if (grid.includes(0)) return false;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const v = grid[r * N + c];
+    if (c < N - 1 && v === grid[r * N + c + 1]) return false;
+    if (r < N - 1 && v === grid[(r + 1) * N + c]) return false;
+  }
+  return true;
+}
+function show(t){ document.getElementById('msgText').textContent = t; msg.hidden = false; }
+
+const keys = {ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3,a:0,d:1,w:2,s:3};
+addEventListener('keydown', e => { if (e.key in keys) { e.preventDefault(); move(keys[e.key]); } });
+let sx, sy;
+addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; window.focus(); });
+addEventListener('pointerup', e => {
+  if (sx == null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+  move(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 1) : (dy < 0 ? 2 : 3));
+});
+document.getElementById('new').onclick = start;
+document.getElementById('again').onclick = start;
+start();
+}
+</script>
+</body>
+</html>

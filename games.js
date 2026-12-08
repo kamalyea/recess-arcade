@@ -1,0 +1,22 @@
+// ===== YOUR GAME LIST =====
+// Add one line per game. Fields:
+//   id       short unique name, letters/numbers/dashes (used in the link: #play-<id>)
+//   title    name shown on the card
+//   category e.g. "Sports", "Puzzle", "Racing", "Action"
+//   src      the game's embed link (from GameDistribution / GameMonetize) or a local folder
+//   thumb    (optional) picture URL for the card; leave it out to get a coloured tile
+//   color    (optional) tile colour when there's no thumb
+//   desc     (optional) one line shown under the player
+//
+// Example of a licensed game from a catalog (copy the embed URL they give you):
+// { id: 'some-football-game', title: 'Some Football Game', category: 'Sports',
+//   src: 'https://html5.gamedistribution.com/PASTE-GAME-ID-HERE/', thumb: 'https://...jpg' },
+
+window.GAMES = [
+  { id: 'tile-merge', title: 'Tile Merge', category: 'Puzzle', color: '#ff5a1f',
+    src: 'games/tile-merge/index.html',
+    desc: 'Slide the tiles with the arrow keys or by swiping. Matching numbers merge. Reach 2048.' },
+  { id: 'pixel-snake', title: 'Pixel Snake', category: 'Arcade', color: '#38c6ff',
+    src: 'games/pixel-snake/index.html',
+    desc: 'Eat the apples, grow longer, and don’t bite your own tail. Arrow keys, WASD or swipe.' },
+];
