@@ -19,9 +19,11 @@ const thumbStyle = g => g.thumb
 const card = g => {
   const on = favs.includes(g.id);
   const size = ['big', 'huge'].includes(g.size) ? ' ' + g.size : '';
-  return `<div class="card${size}${g.thumb ? '' : ' plain'}" role="button" tabindex="0" data-id="${esc(g.id)}" aria-label="Play ${esc(g.title)}">
+  const ext = g.site ? ` on ${esc(g.site)} (opens in a new tab)` : '';
+  return `<div class="card${size}${g.thumb ? '' : ' plain'}" role="button" tabindex="0" data-id="${esc(g.id)}" aria-label="Play ${esc(g.title)}${ext}">
     <div class="thumb" style="${thumbStyle(g)}">${g.thumb ? '' : `<span>${esc(g.title)}</span>`}</div>
     <span class="label">${esc(g.title)}</span>
+    ${g.site ? `<span class="ext" aria-hidden="true">${esc(g.site)} ↗</span>` : ''}
     <button class="fav" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} favorites">${on ? '★' : '☆'}</button>
   </div>`;
 };
@@ -58,6 +60,18 @@ function toggleFav(id){
 }
 
 let current = null;
+// Games with `site` open the official version in a new tab; the rest play in our player.
+function play(id){
+  const g = games.find(x => x.id === id);
+  if (!g) return;
+  if (g.site) {
+    window.open(g.src, '_blank', 'noopener');
+    recent = [g.id, ...recent.filter(r => r !== g.id)].slice(0, 8);
+    store.set('ra-recent', recent);
+    return;
+  }
+  location.hash = 'play-' + id;
+}
 function syncPlayerFav(){
   if (!current) return;
   const on = favs.includes(current.id);
@@ -67,7 +81,7 @@ function syncPlayerFav(){
 
 function route(){
   const h = location.hash.slice(1);
-  const g = h.startsWith('play-') && games.find(x => x.id === h.slice(5));
+  const g = h.startsWith('play-') && games.find(x => x.id === h.slice(5) && !x.site);
   if (g) {
     current = g;
     $('home').hidden = true; $('player').hidden = false;
@@ -92,13 +106,13 @@ document.addEventListener('click', e => {
   const f = e.target.closest('[data-fav]');
   if (f) { e.stopPropagation(); toggleFav(f.dataset.fav); return; }
   const c = e.target.closest('.card');
-  if (c) { location.hash = 'play-' + c.dataset.id; return; }
+  if (c) { play(c.dataset.id); return; }
   const ch = e.target.closest('[data-cat]');
   if (ch) { cat = ch.dataset.cat; renderChips(); renderGrid(); return; }
   if (e.target.closest('.logo')) { e.preventDefault(); cat = 'All'; $('q').value = ''; renderChips(); location.hash = ''; renderGrid(); }
 });
 document.addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); location.hash = 'play-' + e.target.dataset.id; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); play(e.target.dataset.id); }
   if (e.key === '/' && document.activeElement !== $('q') && !current) { e.preventDefault(); $('q').focus(); }
 });
 $('q').addEventListener('input', () => { if (current) location.hash = ''; renderGrid(); });

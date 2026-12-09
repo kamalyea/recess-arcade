@@ -46,6 +46,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 .big .label,.huge .label{font-size:17px;padding-bottom:12px}
 .card:hover .label,.card:focus-visible .label{opacity:1}
 .plain .label{display:none}
+.ext{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:999px;background:#12082acc;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
 .fav{position:absolute;top:6px;right:6px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:#12082acc;color:#fff;font-size:18px;opacity:0;transition:opacity .15s}
 .card:hover .fav,.card:focus-within .fav,.fav[aria-pressed=true]{opacity:1}
 .fav[aria-pressed=true]{color:var(--lime)}
