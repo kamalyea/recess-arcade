@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <pattern id="chk" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="#1d1040"/><rect width="25" height="25" fill="#251548"/><rect x="25" y="25" width="25" height="25" fill="#251548"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#chk)"/>
+  <g fill="#38c6ff" stroke="#12082a" stroke-width="3">
+    <rect x="50" y="300" width="25" height="25" rx="5"/><rect x="75" y="300" width="25" height="25" rx="5"/><rect x="100" y="300" width="25" height="25" rx="5"/>
+    <rect x="125" y="300" width="25" height="25" rx="5"/><rect x="125" y="275" width="25" height="25" rx="5"/><rect x="125" y="250" width="25" height="25" rx="5"/>
+    <rect x="150" y="250" width="25" height="25" rx="5"/><rect x="175" y="250" width="25" height="25" rx="5"/><rect x="200" y="250" width="25" height="25" rx="5"/>
+    <rect x="225" y="250" width="25" height="25" rx="5"/><rect x="225" y="225" width="25" height="25" rx="5"/><rect x="225" y="200" width="25" height="25" rx="5"/>
+  </g>
+  <rect x="225" y="175" width="25" height="25" rx="6" fill="#c6f432" stroke="#12082a" stroke-width="3"/>
+  <rect x="230" y="180" width="6" height="6" fill="#12082a"/><rect x="240" y="180" width="6" height="6" fill="#12082a"/>
+  <circle cx="237.5" cy="112.5" r="14" fill="#ff4d4d" stroke="#12082a" stroke-width="3"/>
+  <rect x="236" y="90" width="4" height="10" fill="#c6f432"/>
+  <text x="200" y="66" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#c6f432" stroke="#12082a" stroke-width="8" paint-order="stroke">PIXEL SNAKE</text>
+</svg>

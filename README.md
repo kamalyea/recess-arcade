@@ -1,6 +1,6 @@
 # Recess Arcade
 
-A simple browser games site: searchable game grid, categories, favorites, "keep playing" row, and a player with fullscreen.
+A simple browser games site: a packed wall of game tiles with search, categories, favorites, "recently played", and a player with fullscreen.
 
 ## Files
 - `index.html`, `style.css`, `app.js`: the site itself (you rarely need to touch these)
@@ -15,7 +15,8 @@ A simple browser games site: searchable game grid, categories, favorites, "keep 
    ```js
    { id: 'my-game', title: 'My Game', category: 'Sports', src: 'PASTE-EMBED-URL', thumb: 'PASTE-IMAGE-URL' },
    ```
-5. Save and refresh. The game shows up in the grid and under its category.
+5. Save and refresh. The game shows up on the wall and under its category.
+6. Optional: add `size: 'big'` (2x2 tile) or `size: 'huge'` (3x3 tile) to make a game stand out. Use these on a few games only; the wall packs the small tiles around them.
 
 Follow each catalog's rules. For example, keep their ads in the game and don't remove their branding.
 

@@ -4,45 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recess Arcade</title>
-<meta name="claude:search" content="A browser games portal with a searchable grid of game cards, category filters, favorites and recently played. Click a card to play the game in a built-in player with fullscreen. Bright arcade-cabinet look with chunky cards on a deep violet ground, like a games hub or HTML5 game site.">
+<meta name="claude:search" content="A browser games portal with a searchable grid of game cards, category filters, favorites and recently played. Click a tile to play the game in a built-in player with fullscreen. A dense mosaic wall of picture tiles with big featured tiles on a deep violet ground, like a games hub or HTML5 game site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="#" aria-label="Recess Arcade home"><span class="coin"></span>Recess Arcade</a>
-  <label class="search">
-    <span class="sr">Search games</span>
-    <input id="q" type="search" placeholder="Search games…" autocomplete="off">
-  </label>
-</header>
-
 <main id="home">
-  <section class="hero band">
-    <div class="hero-text">
-      <h1>Pick a game. Press play.</h1>
-      <p>Free browser games, no downloads. Star your favorites and they'll stay at the top.</p>
-    </div>
-    <div class="cabinet" aria-hidden="true">
-      <div class="screen"><div class="px p1"></div><div class="px p2"></div><div class="px p3"></div><div class="ball"></div></div>
-      <div class="panel"><span class="stick"></span><span class="btn b1"></span><span class="btn b2"></span></div>
-    </div>
-  </section>
-
-  <section class="band shelf" id="recent-wrap" hidden>
-    <h2>Keep playing</h2>
-    <div class="row" id="recent"></div>
-  </section>
-
-  <section class="band shelf">
-    <div class="shelf-head">
-      <h2 id="grid-title">All games</h2>
+  <h1 class="sr">Recess Arcade: free browser games</h1>
+  <div class="wall" id="grid">
+    <section class="brand" aria-label="Search and categories">
+      <a class="logo" href="#" aria-label="Recess Arcade home"><span class="coin"></span><span>Recess<br>Arcade</span></a>
+      <label class="search">
+        <span class="sr">Search games</span>
+        <input id="q" type="search" placeholder="Search games…" autocomplete="off">
+      </label>
       <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No games match that search.</p>
-  </section>
+    </section>
+  </div>
+  <p class="empty" id="empty" hidden></p>
 </main>
 
 <section id="player" hidden>
@@ -58,7 +38,7 @@
   <p class="p-desc" id="p-desc"></p>
 </section>
 
-<footer class="band foot">
+<footer class="foot">
   <p>Games belong to their creators and are embedded with permission or under their licenses.</p>
 </footer>
 

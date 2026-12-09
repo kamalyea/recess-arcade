@@ -6,17 +6,19 @@
 //   src      the game's embed link (from GameDistribution / GameMonetize) or a local folder
 //   thumb    (optional) picture URL for the card; leave it out to get a coloured tile
 //   color    (optional) tile colour when there's no thumb
+//   size     (optional) 'big' = 2x2 tile, 'huge' = 3x3 tile. Leave it out for a normal tile.
+//            Use big/huge for a few games you want to show off; the wall packs around them.
 //   desc     (optional) one line shown under the player
 //
 // Example of a licensed game from a catalog (copy the embed URL they give you):
-// { id: 'some-football-game', title: 'Some Football Game', category: 'Sports',
+// { id: 'some-football-game', title: 'Some Football Game', category: 'Sports', size: 'big',
 //   src: 'https://html5.gamedistribution.com/PASTE-GAME-ID-HERE/', thumb: 'https://...jpg' },
 
 window.GAMES = [
-  { id: 'tile-merge', title: 'Tile Merge', category: 'Puzzle', color: '#ff5a1f',
-    src: 'games/tile-merge/index.html',
+  { id: 'tile-merge', title: 'Tile Merge', category: 'Puzzle', size: 'big',
+    src: 'games/tile-merge/index.html', thumb: 'games/tile-merge/cover.svg',
     desc: 'Slide the tiles with the arrow keys or by swiping. Matching numbers merge. Reach 2048.' },
-  { id: 'pixel-snake', title: 'Pixel Snake', category: 'Arcade', color: '#38c6ff',
-    src: 'games/pixel-snake/index.html',
+  { id: 'pixel-snake', title: 'Pixel Snake', category: 'Arcade', size: 'big',
+    src: 'games/pixel-snake/index.html', thumb: 'games/pixel-snake/cover.svg',
     desc: 'Eat the apples, grow longer, and don’t bite your own tail. Arrow keys, WASD or swipe.' },
 ];
