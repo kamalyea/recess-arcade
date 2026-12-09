@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A browser games portal with a searchable grid of game cards, category filters, favorites and recently played. Click a tile to play the game in a built-in player with fullscreen. A dense mosaic wall of picture tiles with big featured tiles on a deep violet ground, like a games hub or HTML5 game site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="home">
@@ -42,7 +42,8 @@
   <p>Games belong to their creators and are embedded with permission or under their licenses.</p>
 </footer>
 
-<script src="games.js"></script>
-<script src="app.js"></script>
+<!-- bump the ?v= number when you change these files, so browsers fetch the new copy -->
+<script src="games.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
